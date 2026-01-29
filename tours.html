@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tours & Packages - LuxeJourney</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.8) 0%, rgba(37, 99, 235, 0.6) 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.5);
+        }
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        .tour-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .tour-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%);
+            z-index: 1;
+        }
+        .tour-content {
+            position: relative;
+            z-index: 2;
+        }
+        .category-badge {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+        }
+        .image-zoom {
+            transition: transform 0.5s ease;
+        }
+        .tour-card:hover .image-zoom {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="font-sans smooth-scroll antialiased">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center space-x-2">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-600 to-primary-400 flex items-center justify-center">
+                        <i class="fas fa-plane-departure text-white text-lg"></i>
+                    </div>
+                    <span class="font-serif text-2xl font-bold text-primary-900">LuxeJourney</span>
+                </a>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-600 hover:text-primary-600 transition font-medium">Home</a>
+                    <a href="transport.html" class="text-gray-600 hover:text-primary-600 transition font-medium">Transport</a>
+                    <a href="tours.html" class="text-primary-600 font-semibold">Tours</a>
+                    <a href="events.html" class="text-gray-600 hover:text-primary-600 transition font-medium">Events</a>
+                    <a href="services.html" class="text-gray-600 hover:text-primary-600 transition font-medium">Services</a>
+                    <a href="contact.html" class="text-gray-600 hover:text-primary-600 transition font-medium">Contact</a>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="#" class="text-gray-600 hover:text-primary-600 transition"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-gray-600 hover:text-primary-600 transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-gray-600 hover:text-primary-600 transition"><i class="fab fa-twitter"></i></a>
+                </div>
+                
+                <button id="mobile-menu-btn" class="md:hidden text-primary-900 p-2">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white shadow-lg">
+            <div class="py-4 px-4 space-y-3">
+                <a href="index.html" class="block text-gray-700 hover:text-primary-600 py-2">Home</a>
+                <a href="transport.html" class="block text-gray-700 hover:text-primary-600 py-2">Transport</a>
+                <a href="tours.html" class="block text-primary-600 font-semibold py-2">Tours</a>
+                <a href="events.html" class="block text-gray-700 hover:text-primary-600 py-2">Events</a>
+                <a href="services.html" class="block text-gray-700 hover:text-primary-600 py-2">Services</a>
+                <a href="contact.html" class="block text-gray-700 hover:text-primary-600 py-2">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-[70vh] min-h-[500px] flex items-center">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1920&q=80" alt="Tours" class="w-full h-full object-cover">
+            <div class="hero-gradient absolute inset-0"></div>
+        </div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-block py-2 px-6 rounded-full bg-white/20 backdrop-blur-sm text-white text-sm font-medium mb-6" data-aos="fade-down">
+                🌍 Explore the World
+            </span>
+            <h1 class="font-serif text-5xl md:text-7xl font-bold text-white mb-6 leading-tight" data-aos="fade-up">
+                Curated Tours
+            </h1>
+            <p class="text-xl text-white/90 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+                Discover extraordinary destinations with our expertly crafted travel experiences designed for the discerning traveler.
+            </p>
+        </div>
+    </section>
+
+    <!-- Tour Categories Filter -->
+    <section class="py-8 bg-white border-b sticky top-20 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center gap-4 justify-center">
+                <a href="#all" class="category-badge text-white px-6 py-2 rounded-full font-medium">All Tours</a>
+                <a href="#vip" class="px-6 py-2 rounded-full bg-gray-100 text-gray-700 hover:bg-primary-100 hover:text-primary-600 transition font-medium">VIP Travel</a>
+                <a href="#adventure" class="px-6 py-2 rounded-full bg-gray-100 text-gray-700 hover:bg-primary-100 hover:text-primary-600 transition font-medium">Adventure</a>
+                <a href="#wine" class="px-6 py-2 rounded-full bg-gray-100 text-gray-700 hover:bg-primary-100 hover:text-primary-600 transition font-medium">Wine & Gourmet</a>
+                <a href="#hiking" class="px-6 py-2 rounded-full bg-gray-100 text-gray-700 hover:bg-primary-100 hover:text-primary-600 transition font-medium">Hiking & Mountains</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIP Travel Section -->
+    <section id="vip" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between mb-12">
+                <div>
+                    <span class="text-primary-600 font-medium tracking-wider uppercase text-sm">VIP Experience</span>
+                    <h2 class="font-serif text-4xl font-bold text-gray-900 mt-2">VIP Travel</h2>
+                </div>
+                <div class="hidden md:flex items-center space-x-2">
+                    <i class="fas fa-crown text-gold-500 text-2xl"></i>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- VIP Tour 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover tour-card h-96" data-aos="fade-up">
+                    <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=600&q=80" alt="Dubai VIP" class="w-full h-full object-cover image-zoom">
+                    <div class="absolute top-4 left-4 category-badge text-white px-3 py-1 rounded-full text-sm font-medium">VIP</div>
+                    <div class="tour-content absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <h3 class="font-serif text-2xl font-bold mb-2">Dubai Luxury Escape</h3>
+                        <p class="text-white/80 text-sm mb-3">7 Days / 6 Nights • Private Jet Transfers</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold">$15,999</span>
+                            <button class="bg-white text-primary-700 px-4 py-2 rounded-full text-sm font-semibold hover:bg-primary-50 transition">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- VIP Tour 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover tour-card h-96" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80" alt="Maldives VIP" class="w-full h-full object-cover image-zoom">
+                    <div class="absolute top-4 left-4 category-badge text-white px-3 py-1 rounded-full text-sm font-medium">VIP</div>
+                    <div class="tour-content absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <h3 class="font-serif text-2xl font-bold mb-2">Maldives Private Island</h3>
+                        <p class="text-white/80 text-sm mb-3">10 Days / 9 Nights • All Inclusive</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold">$24,999</span>
+                            <button class="bg-white text-primary-700 px-4 py-2 rounded-full text-sm font-semibold hover:bg-primary-50 transition">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- VIP Tour 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover tour-card h-96" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80" alt="Paris VIP" class="w-full h-full object-cover image-zoom">
+                    <div class="absolute top-4 left-4 category-badge text-white px-3 py-1 rounded-full text-sm font-medium">VIP</div>
+                    <div class="tour-content absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <h3 class="font-serif text-2xl font-bold mb-2">Paris Fashion Week</h3>
+                        <p class="text-white/80 text-sm mb-3">5 Days / 4 Nights • Front Row Seats</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold">$12,499</span>
+                            <button class="bg-white text-primary-700 px-4 py-2 rounded-full text-sm font-semibold hover:bg-primary-50 transition">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Adventure Tours Section -->
+    <section id="adventure" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between mb-12">
+                <div>
+                    <span class="text-primary-600 font-medium tracking-wider uppercase text-sm">Adrenaline Rush</span>
+                    <h2 class="font-serif text-4xl font-bold text-gray-900 mt-2">Adventure Tours</h2>
+                </div>
+                <div class="hidden md:flex items-center space-x-2">
+                    <i class="fas fa-mountain text-primary-500 text-2xl"></i>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Adventure Tour 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover tour-card h-96" data-aos="fade-up">
+                    <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600&q=80" alt="Swiss Alps" class="w-full h-full object-cover image-zoom">
+                    <div class="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">Adventure</div>
+                    <div class="tour-content absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <h3 class="font-serif text-2xl font-bold mb-2">Swiss Alps Expedition</h3>
+                        <p class="text-white/80 text-sm mb-3">8 Days / 7 Nights • Skiing & Climbing</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold">$4,999</span>
+                            <button class="bg-white text-primary-700 px-4 py-2 rounded-full text-sm font-semibold hover:bg-primary-50 transition">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Adventure Tour 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover tour-card h-96" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80" alt="Safari" class="w-full h-full object-cover image-zoom">
+                    <div class="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">Adventure</div>
+                    <div class="tour-content absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <h3 class="font-serif text-2xl font-bold mb-2">African Safari Adventure</h3>
+                        <p class="text-white/80 text-sm mb-3">10 Days / 9 Nights • Wildlife Safari</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold">$6,499</span>
+                            <button class="bg-white text-primary-700 px-4 py-2 rounded-full text-sm font-semibold hover:bg-primary-50 transition">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Adventure Tour 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover tour-card h-96" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1501555088652-021faa106b9b?w=600&q=80" alt="Patagonia" class="w-full h-full object-cover image-zoom">
+                    <div class="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">Adventure</div>
+                    <div class="tour-content absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <h3 class="font-serif text-2xl font-bold mb-2">Patagonia Trekking</h3>
+                        <p class="text-white/80 text-sm mb-3">12 Days / 11 Nights • Glacier Hiking</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold">$5,799</span>
+                            <button class="bg-white text-primary-700 px-4 py-2 rounded-full text-sm font-semibold hover:bg-primary-50 transition">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wine & Gourmet Section -->
+    <section id="wine" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between mb-12">
+                <div>
+                    <span class="text-primary-600 font-medium tracking-wider uppercase text-sm">Taste & Savor</span>
+                    <h2 class="font-serif text-4xl font-bold text-gray-900 mt-2">Wine & Gourmet Tours</h2>
+                </div>
+                <div class="hidden md:flex items-center space-x-2">
+                    <i class="fas fa-wine-glass-alt text-primary-500 text-2xl"></i>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Wine Tour 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover tour-card h-96" data-aos="fade-up">
+                    <img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=600&q=80" alt="Tuscany" class="w-full h-full object-cover image-zoom">
+                    <div class="absolute top-4 left-4 bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-medium">Wine</div>
+                    <div class="tour-content absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <h3 class="font-serif text-2xl font-bold mb-2">Tuscan Wine Country</h3>
+                        <p class="text-white/80 text-sm mb-3">6 Days / 5 Nights • Vineyard Tours</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold">$3,499</span>
+                            <button class="bg-white text-primary-700 px-4 py-2 rounded-full text-sm font-semibold hover:bg-primary-50 transition">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Wine Tour 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover tour-card h-96" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600&q=80" alt="Bordeaux" class="w-full h-full object-cover image-zoom">
+                    <div class="absolute top-4 left-4 bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-medium">Wine</div>
+                    <div class="tour-content absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <h3 class="font-serif text-2xl font-bold mb-2">Bordeaux Grand Cru</h3>
+                        <p class="text-white/80 text-sm mb-3">5 Days / 4 Nights • Exclusive Tastings</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold">$4,299</span>
+                            <button class="bg-white text-primary-700 px-4 py-2 rounded-full text-sm font-semibold hover:bg-primary-50 transition">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Wine Tour 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover tour-card h-96" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Gourmet" class="w-full h-full object-cover image-zoom">
+                    <div class="absolute top-4 left-4 bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-medium">Gourmet</div>
+                    <div class="tour-content absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <h3 class="font-serif text-2xl font-bold mb-2">French Gastronomy</h3>
+                        <p class="text-white/80 text-sm mb-3">7 Days / 6 Nights • Michelin Stars</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold">$8,999</span>
+                            <button class="bg-white text-primary-700 px-4 py-2 rounded-full text-sm font-semibold hover:bg-primary-50 transition">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hiking & Mountains Section -->
+    <section id="hiking" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between mb-12">
+                <div>
+                    <span class="text-primary-600 font-medium tracking-wider uppercase text-sm">Nature Awaits</span>
+                    <h2 class="font-serif text-4xl font-bold text-gray-900 mt-2">Hiking & Mountains</h2>
+                </div>
+                <div class="hidden md:flex items-center space-x-2">
+                    <i class="fas fa-tree text-primary-500 text-2xl"></i>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Hiking Tour 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover tour-card h-96" data-aos="fade-up">
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80" alt="Dolomites" class="w-full h-full object-cover image-zoom">
+                    <div class="absolute top-4 left-4 bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-medium">Hiking</div>
+                    <div class="tour-content absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <h3 class="font-serif text-2xl font-bold mb-2">Italian Dolomites</h3>
+                        <p class="text-white/80 text-sm mb-3">9 Days / 8 Nights • Alpine Trails</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold">$3,799</span>
+                            <button class="bg-white text-primary-700 px-4 py-2 rounded-full text-sm font-semibold hover:bg-primary-50 transition">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hiking Tour 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover tour-card h-96" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=600&q=80" alt="Himalaya" class="w-full h-full object-cover image-zoom">
+                    <div class="absolute top-4 left-4 bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-medium">Hiking</div>
+                    <div class="tour-content absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <h3 class="font-serif text-2xl font-bold mb-2">Everest Base Camp</h3>
+                        <p class="text-white/80 text-sm mb-3">14 Days / 13 Nights • Trekking Adventure</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold">$5,499</span>
+                            <button class="bg-white text-primary-700 px-4 py-2 rounded-full text-sm font-semibold hover:bg-primary-50 transition">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hiking Tour 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover tour-card h-96" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Cinque Terre" class="w-full h-full object-cover image-zoom">
+                    <div class="absolute top-4 left-4 bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-medium">Hiking</div>
+                    <div class="tour-content absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <h3 class="font-serif text-2xl font-bold mb-2">Cinque Terre Coastal</h3>
+                        <p class="text-white/80 text-sm mb-3">5 Days / 4 Nights • Coastal Paths</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold">$2,199</span>
+                            <button class="bg-white text-primary-700 px-4 py-2 rounded-full text-sm font-semibold hover:bg-primary-50 transition">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 bg-gradient-to-r from-primary-900 to-primary-700">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-serif text-4xl font-bold text-white mb-6">Can't Find Your Dream Tour?</h2>
+            <p class="text-primary-100 text-xl mb-10">Our travel experts can create a custom itinerary tailored specifically to your preferences and dreams.</p>
+            <a href="contact.html" class="inline-flex items-center space-x-2 bg-white text-primary-700 font-semibold py-4 px-10 rounded-xl hover:bg-primary-50 transition">
+                <i class="fas fa-magic"></i>
+                <span>Custom Tour Request</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <a href="index.html" class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-600 to-primary-400 flex items-center justify-center">
+                            <i class="fas fa-plane-departure text-white text-lg"></i>
+                        </div>
+                        <span class="font-serif text-2xl font-bold">LuxeJourney</span>
+                    </a>
+                    <p class="text-gray-400 mb-6">Creating unforgettable travel experiences since 2010.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary-600 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary-600 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary-600 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-serif text-xl font-semibold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="transport.html" class="text-gray-400 hover:text-white transition">Transport</a></li>
+                        <li><a href="tours.html" class="text-white font-medium">Tours</a></li>
+                        <li><a href="events.html" class="text-gray-400 hover:text-white transition">Events</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white transition">Services</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-serif text-xl font-semibold mb-6">Tour Categories</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">VIP Travel</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Adventure Tours</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Wine & Gourmet</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Hiking & Mountains</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-serif text-xl font-semibold mb-6">Contact Us</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-map-marker-alt w-6"></i>
+                            <span>123 Luxury Avenue, NY 10001</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-phone-alt w-6"></i>
+                            <span>+1 (800) 555-0123</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-envelope w-6"></i>
+                            <span>info@luxejourney.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-gray-500 text-sm">© 2025 LuxeJourney. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out',
+            once: true,
+            offset: 100
+        });
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('nav-blur', 'shadow-lg');
+                navbar.classList.remove('py-4');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('nav-blur', 'shadow-lg');
+                navbar.classList.remove('py-2');
+                navbar.classList.add('py-4');
+            }
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - LuxeJourney</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.8) 0%, rgba(37, 99, 235, 0.6) 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.5);
+        }
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        .service-icon {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23dbeafe' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .feature-box {
+            transition: all 0.3s ease;
+        }
+        .feature-box:hover {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+        }
+        .feature-box:hover .feature-icon,
+        .feature-box:hover .feature-text {
+            color: white;
+        }
+        .feature-box:hover .feature-arrow {
+            color: white;
+        }
+    </style>
+</head>
+<body class="font-sans smooth-scroll antialiased">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center space-x-2">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-600 to-primary-400 flex items-center justify-center">
+                        <i class="fas fa-plane-departure text-white text-lg"></i>
+                    </div>
+                    <span class="font-serif text-2xl font-bold text-primary-900">LuxeJourney</span>
+                </a>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-600 hover:text-primary-600 transition font-medium">Home</a>
+                    <a href="transport.html" class="text-gray-600 hover:text-primary-600 transition font-medium">Transport</a>
+                    <a href="tours.html" class="text-gray-600 hover:text-primary-600 transition font-medium">Tours</a>
+                    <a href="events.html" class="text-gray-600 hover:text-primary-600 transition font-medium">Events</a>
+                    <a href="services.html" class="text-primary-600 font-semibold">Services</a>
+                    <a href="contact.html" class="text-gray-600 hover:text-primary-600 transition font-medium">Contact</a>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="#" class="text-gray-600 hover:text-primary-600 transition"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-gray-600 hover:text-primary-600 transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-gray-600 hover:text-primary-600 transition"><i class="fab fa-twitter"></i></a>
+                </div>
+                
+                <button id="mobile-menu-btn" class="md:hidden text-primary-900 p-2">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white shadow-lg">
+            <div class="py-4 px-4 space-y-3">
+                <a href="index.html" class="block text-gray-700 hover:text-primary-600 py-2">Home</a>
+                <a href="transport.html" class="block text-gray-700 hover:text-primary-600 py-2">Transport</a>
+                <a href="tours.html" class="block text-gray-700 hover:text-primary-600 py-2">Tours</a>
+                <a href="events.html" class="block text-gray-700 hover:text-primary-600 py-2">Events</a>
+                <a href="services.html" class="block text-primary-600 font-semibold py-2">Services</a>
+                <a href="contact.html" class="block text-gray-700 hover:text-primary-600 py-2">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-[70vh] min-h-[500px] flex items-center">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1455587734955-081b22074882?w=1920&q=80" alt="Services" class="w-full h-full object-cover">
+            <div class="hero-gradient absolute inset-0"></div>
+        </div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-block py-2 px-6 rounded-full bg-white/20 backdrop-blur-sm text-white text-sm font-medium mb-6" data-aos="fade-down">
+                💼 Comprehensive Solutions
+            </span>
+            <h1 class="font-serif text-5xl md:text-7xl font-bold text-white mb-6 leading-tight" data-aos="fade-up">
+                Our Services
+            </h1>
+            <p class="text-xl text-white/90 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+                From planning to execution, we offer end-to-end travel solutions designed to exceed your expectations.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Services Section -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-primary-600 font-medium tracking-wider uppercase text-sm">What We Do</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-gray-900 mt-3">Premium Services</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto mt-4">Comprehensive travel solutions tailored to your unique needs and preferences.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Tailor-Made Tours -->
+                <div class="bg-gray-50 rounded-2xl p-8 card-hover" data-aos="fade-up">
+                    <div class="flex items-start mb-6">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary-100 to-primary-50 flex items-center justify-center mr-6">
+                            <i class="fas fa-magic text-3xl service-icon"></i>
+                        </div>
+                        <div>
+                            <span class="text-primary-600 font-medium text-sm">Custom Experience</span>
+                            <h3 class="font-serif text-2xl font-bold text-gray-900">Tailor-Made Tours</h3>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6">Your dream vacation, exactly as you imagine it. Our expert travel designers create personalized itineraries that reflect your unique preferences, interests, and style.</p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i> Personalized itinerary planning
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i> Unique local experiences
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i> 24/7 concierge support
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i> Flexible scheduling
+                        </li>
+                    </ul>
+                    <a href="contact.html" class="inline-flex items-center text-primary-600 font-semibold hover:text-primary-700 transition">
+                        <span>Request Custom Tour</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Adventure Tours -->
+                <div class="bg-gray-50 rounded-2xl p-8 card-hover" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-start mb-6">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-100 to-green-50 flex items-center justify-center mr-6">
+                            <i class="fas fa-hiking text-3xl text-green-600"></i>
+                        </div>
+                        <div>
+                            <span class="text-green-600 font-medium text-sm">Active Travel</span>
+                            <h3 class="font-serif text-2xl font-bold text-gray-900">Adventure Tours</h3>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6">Push your boundaries with thrilling adventure experiences. From mountain trekking to wildlife safaris, we curate safe and unforgettable adventures.</p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i> Expert guides and safety equipment
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i> All skill levels welcome
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i> Eco-friendly practices
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i> Photography opportunities
+                        </li>
+                    </ul>
+                    <a href="tours.html" class="inline-flex items-center text-green-600 font-semibold hover:text-green-700 transition">
+                        <span>Explore Adventures</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Cultural Tours -->
+                <div class="bg-gray-50 rounded-2xl p-8 card-hover" data-aos="fade-up">
+                    <div class="flex items-start mb-6">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-100 to-purple-50 flex items-center justify-center mr-6">
+                            <i class="fas fa-landmark text-3xl text-purple-600"></i>
+                        </div>
+                        <div>
+                            <span class="text-purple-600 font-medium text-sm">Heritage & Culture</span>
+                            <h3 class="font-serif text-2xl font-bold text-gray-900">Cultural Tours</h3>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6">Immerse yourself in history, art, and traditions. Our cultural tours provide deep insights into destinations' heritage with expert local guides.</p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i> Private museum access
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i> Local culinary experiences
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i> Historical site tours
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i> Art and workshop classes
+                        </li>
+                    </ul>
+                    <a href="tours.html" class="inline-flex items-center text-purple-600 font-semibold hover:text-purple-700 transition">
+                        <span>Discover Culture</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Transportation -->
+                <div class="bg-gray-50 rounded-2xl p-8 card-hover" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-start mb-6">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold-100 to-gold-50 flex items-center justify-center mr-6">
+                            <i class="fas fa-car text-3xl text-gold-600"></i>
+                        </div>
+                        <div>
+                            <span class="text-gold-600 font-medium text-sm">Premium Mobility</span>
+                            <h3 class="font-serif text-2xl font-bold text-gray-900">Luxury Transportation</h3>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6">Travel in comfort and style with our premium fleet. Professional chauffeurs, well-maintained vehicles, and punctual service guaranteed.</p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i> Luxury vehicle fleet
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i> Professional chauffeurs
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i> Airport transfers
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i> Inter-city travel
+                        </li>
+                    </ul>
+                    <a href="transport.html" class="inline-flex items-center text-gold-600 font-semibold hover:text-gold-700 transition">
+                        <span>View Fleet</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Hotel Reservations -->
+                <div class="bg-gray-50 rounded-2xl p-8 card-hover" data-aos="fade-up">
+                    <div class="flex items-start mb-6">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-100 to-pink-50 flex items-center justify-center mr-6">
+                            <i class="fas fa-hotel text-3xl text-pink-600"></i>
+                        </div>
+                        <div>
+                            <span class="text-pink-600 font-medium text-sm">Accommodation</span>
+                            <h3 class="font-serif text-2xl font-bold text-gray-900">Hotel Reservations</h3>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6">Access to world's finest hotels, resorts, and boutique properties. We secure exclusive rates and added benefits for our clients.</p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i> 5-star properties worldwide
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i> Exclusive member rates
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i> Room upgrades & amenities
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i> Honeymoon packages
+                        </li>
+                    </ul>
+                    <a href="contact.html" class="inline-flex items-center text-pink-600 font-semibold hover:text-pink-700 transition">
+                        <span>Book Accommodation</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Additional Services -->
+                <div class="bg-gray-50 rounded-2xl p-8 card-hover" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-start mb-6">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary-100 to-primary-50 flex items-center justify-center mr-6">
+                            <i class="fas fa-concierge-bell text-3xl service-icon"></i>
+                        </div>
+                        <div>
+                            <span class="text-primary-600 font-medium text-sm">Extra Touches</span>
+                            <h3 class="font-serif text-2xl font-bold text-gray-900">Additional Services</h3>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6">Enhance your travel experience with our range of add-on services. From travel insurance to special requests, we've got you covered.</p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i> Travel insurance
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i> Visa assistance
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i> Private jet charters
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i> Gift cards & vouchers
+                        </li>
+                    </ul>
+                    <a href="contact.html" class="inline-flex items-center text-primary-600 font-semibold hover:text-primary-700 transition">
+                        <span>Explore Add-ons</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Our Services -->
+    <section class="py-24 bg-gray-50 section-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-primary-600 font-medium tracking-wider uppercase text-sm">The LuxeJourney Standard</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-gray-900 mt-3">Why Choose Us</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="feature-box bg-white rounded-2xl p-8 text-center shadow-lg" data-aos="fade-up">
+                    <div class="feature-icon w-16 h-16 mx-auto mb-4 rounded-full bg-primary-100 flex items-center justify-center">
+                        <i class="fas fa-award text-3xl text-primary-600"></i>
+                    </div>
+                    <h4 class="feature-text font-serif text-xl font-bold text-gray-900 mb-2">Award Winning</h4>
+                    <p class="feature-text text-gray-600 text-sm mb-4">Recognized globally for excellence in travel services</p>
+                    <span class="feature-arrow text-primary-500 text-2xl">→</span>
+                </div>
+                
+                <div class="feature-box bg-white rounded-2xl p-8 text-center shadow-lg" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon w-16 h-16 mx-auto mb-4 rounded-full bg-primary-100 flex items-center justify-center">
+                        <i class="fas fa-user-tie text-3xl text-primary-600"></i>
+                    </div>
+                    <h4 class="feature-text font-serif text-xl font-bold text-gray-900 mb-2">Expert Team</h4>
+                    <p class="feature-text text-gray-600 text-sm mb-4">24/7 dedicated support from travel professionals</p>
+                    <span class="feature-arrow text-primary-500 text-2xl">→</span>
+                </div>
+                
+                <div class="feature-box bg-white rounded-2xl p-8 text-center shadow-lg" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon w-16 h-16 mx-auto mb-4 rounded-full bg-primary-100 flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-3xl text-primary-600"></i>
+                    </div>
+                    <h4 class="feature-text font-serif text-xl font-bold text-gray-900 mb-2">Safe & Secure</h4>
+                    <p class="feature-text text-gray-600 text-sm mb-4">Fully insured and protected travel experiences</p>
+                    <span class="feature-arrow text-primary-500 text-2xl">→</span>
+                </div>
+                
+                <div class="feature-box bg-white rounded-2xl p-8 text-center shadow-lg" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon w-16 h-16 mx-auto mb-4 rounded-full bg-primary-100 flex items-center justify-center">
+                        <i class="fas fa-heart text-3xl text-primary-600"></i>
+                    </div>
+                    <h4 class="feature-text font-serif text-xl font-bold text-gray-900 mb-2">Personalized</h4>
+                    <p class="feature-text text-gray-600 text-sm mb-4">Tailored experiences designed just for you</p>
+                    <span class="feature-arrow text-primary-500 text-2xl">→</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-primary-600 font-medium tracking-wider uppercase text-sm">How It Works</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-gray-900 mt-3">Our Process</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="text-center" data-aos="fade-up">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center text-white text-3xl font-bold">1</div>
+                    <h3 class="font-serif text-xl font-bold text-gray-900 mb-3">Consultation</h3>
+                    <p class="text-gray-600">Tell us about your dream trip. We listen and understand your vision.</p>
+                </div>
+                
+                <div class="text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center text-white text-3xl font-bold">2</div>
+                    <h3 class="font-serif text-xl font-bold text-gray-900 mb-3">Planning</h3>
+                    <p class="text-gray-600">Our experts craft a detailed itinerary tailored to your preferences.</p>
+                </div>
+                
+                <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center text-white text-3xl font-bold">3</div>
+                    <h3 class="font-serif text-xl font-bold text-gray-900 mb-3">Booking</h3>
+                    <p class="text-gray-600">We handle all reservations, confirmations, and travel documentation.</p>
+                </div>
+                
+                <div class="text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center text-white text-3xl font-bold">4</div>
+                    <h3 class="font-serif text-xl font-bold text-gray-900 mb-3">Experience</h3>
+                    <p class="text-gray-600">Enjoy your seamless, unforgettable travel experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 bg-gradient-to-r from-primary-900 to-primary-700">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-serif text-4xl font-bold text-white mb-6">Ready to Experience Luxury Travel?</h2>
+            <p class="text-primary-100 text-xl mb-10">Contact our travel experts to start planning your perfect journey.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="contact.html" class="btn-primary text-white font-semibold py-4 px-10 rounded-xl inline-flex items-center justify-center space-x-2">
+                    <i class="fas fa-envelope"></i>
+                    <span>Get Started</span>
+                </a>
+                <a href="tel:+18005550123" class="bg-white text-primary-700 font-semibold py-4 px-10 rounded-xl hover:bg-primary-50 transition inline-flex items-center justify-center space-x-2">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>Call Us</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <a href="index.html" class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-600 to-primary-400 flex items-center justify-center">
+                            <i class="fas fa-plane-departure text-white text-lg"></i>
+                        </div>
+                        <span class="font-serif text-2xl font-bold">LuxeJourney</span>
+                    </a>
+                    <p class="text-gray-400 mb-6">Creating unforgettable travel experiences since 2010.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary-600 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary-600 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary-600 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-serif text-xl font-semibold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="transport.html" class="text-gray-400 hover:text-white transition">Transport</a></li>
+                        <li><a href="tours.html" class="text-gray-400 hover:text-white transition">Tours</a></li>
+                        <li><a href="events.html" class="text-gray-400 hover:text-white transition">Events</a></li>
+                        <li><a href="services.html" class="text-white font-medium">Services</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-serif text-xl font-semibold mb-6">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Tailor-Made Tours</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Adventure Tours</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Cultural Tours</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Luxury Transport</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Hotel Booking</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-serif text-xl font-semibold mb-6">Contact Us</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-map-marker-alt w-6"></i>
+                            <span>123 Luxury Avenue, NY 10001</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-phone-alt w-6"></i>
+                            <span>+1 (800) 555-0123</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-envelope w-6"></i>
+                            <span>info@luxejourney.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-gray-500 text-sm">© 2025 LuxeJourney. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out',
+            once: true,
+            offset: 100
+        });
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('nav-blur', 'shadow-lg');
+                navbar.classList.remove('py-4');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('nav-blur', 'shadow-lg');
+                navbar.classList.remove('py-2');
+                navbar.classList.add('py-4');
+            }
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events & Special Occasions - LuxeJourney</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.8) 0%, rgba(37, 99, 235, 0.6) 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.5);
+        }
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        .event-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .event-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 70%);
+            z-index: 1;
+        }
+        .event-content {
+            position: relative;
+            z-index: 2;
+        }
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body class="font-sans smooth-scroll antialiased">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center space-x-2">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-600 to-primary-400 flex items-center justify-center">
+                        <i class="fas fa-plane-departure text-white text-lg"></i>
+                    </div>
+                    <span class="font-serif text-2xl font-bold text-primary-900">LuxeJourney</span>
+                </a>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-600 hover:text-primary-600 transition font-medium">Home</a>
+                    <a href="transport.html" class="text-gray-600 hover:text-primary-600 transition font-medium">Transport</a>
+                    <a href="tours.html" class="text-gray-600 hover:text-primary-600 transition font-medium">Tours</a>
+                    <a href="events.html" class="text-primary-600 font-semibold">Events</a>
+                    <a href="services.html" class="text-gray-600 hover:text-primary-600 transition font-medium">Services</a>
+                    <a href="contact.html" class="text-gray-600 hover:text-primary-600 transition font-medium">Contact</a>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="#" class="text-gray-600 hover:text-primary-600 transition"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-gray-600 hover:text-primary-600 transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-gray-600 hover:text-primary-600 transition"><i class="fab fa-twitter"></i></a>
+                </div>
+                
+                <button id="mobile-menu-btn" class="md:hidden text-primary-900 p-2">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white shadow-lg">
+            <div class="py-4 px-4 space-y-3">
+                <a href="index.html" class="block text-gray-700 hover:text-primary-600 py-2">Home</a>
+                <a href="transport.html" class="block text-gray-700 hover:text-primary-600 py-2">Transport</a>
+                <a href="tours.html" class="block text-gray-700 hover:text-primary-600 py-2">Tours</a>
+                <a href="events.html" class="block text-primary-600 font-semibold py-2">Events</a>
+                <a href="services.html" class="block text-gray-700 hover:text-primary-600 py-2">Services</a>
+                <a href="contact.html" class="block text-gray-700 hover:text-primary-600 py-2">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-[70vh] min-h-[500px] flex items-center">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1920&q=80" alt="Events" class="w-full h-full object-cover">
+            <div class="hero-gradient absolute inset-0"></div>
+        </div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-block py-2 px-6 rounded-full bg-white/20 backdrop-blur-sm text-white text-sm font-medium mb-6" data-aos="fade-down">
+                🎉 Unforgettable Moments
+            </span>
+            <h1 class="font-serif text-5xl md:text-7xl font-bold text-white mb-6 leading-tight" data-aos="fade-up">
+                Events & Celebrations
+            </h1>
+            <p class="text-xl text-white/90 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+                From intimate gatherings to grand celebrations, we create magical experiences that last a lifetime.
+            </p>
+        </div>
+    </section>
+
+    <!-- Event Categories -->
+    <section class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-primary-600 font-medium tracking-wider uppercase text-sm">What We Offer</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-gray-900 mt-3">Event Types</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto mt-4">Every occasion deserves special attention. Discover our event planning expertise.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Corporate Events -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover" data-aos="fade-up">
+                    <div class="relative h-56 event-card">
+                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80" alt="Corporate Events" class="w-full h-full object-cover">
+                        <div class="absolute top-6 left-6 bg-primary-600 text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl">
+                            <i class="fas fa-building"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl font-bold text-gray-900 mb-3">Corporate Events</h3>
+                        <p class="text-gray-600 mb-4">Elevate your business gatherings with professional planning, premium venues, and impeccable service.</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i> Conferences & Seminars
+                            </li>
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i> Executive Retreats
+                            </li>
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i> Product Launches
+                            </li>
+                        </ul>
+                        <a href="contact.html" class="inline-flex items-center text-primary-600 font-semibold hover:text-primary-700 transition">
+                            <span>Plan Your Event</span>
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Weddings -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative h-56 event-card">
+                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80" alt="Weddings" class="w-full h-full object-cover">
+                        <div class="absolute top-6 left-6 bg-gold-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl">
+                            <i class="fas fa-rings-wedding"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl font-bold text-gray-900 mb-3">Weddings</h3>
+                        <p class="text-gray-600 mb-4">Your dream wedding comes true with our expert planning, stunning venues, and attention to every detail.</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i> Destination Weddings
+                            </li>
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i> Honeymoon Packages
+                            </li>
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i> Engagement Parties
+                            </li>
+                        </ul>
+                        <a href="contact.html" class="inline-flex items-center text-primary-600 font-semibold hover:text-primary-700 transition">
+                            <span>Plan Your Wedding</span>
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Team Building -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative h-56 event-card">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&q=80" alt="Team Building" class="w-full h-full object-cover">
+                        <div class="absolute top-6 left-6 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl font-bold text-gray-900 mb-3">Team Building</h3>
+                        <p class="text-gray-600 mb-4">Strengthen your team with engaging activities, adventure experiences, and memorable group outings.</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i> Outdoor Adventures
+                            </li>
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i> Workshops & Training
+                            </li>
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i> Group Tours
+                            </li>
+                        </ul>
+                        <a href="contact.html" class="inline-flex items-center text-primary-600 font-semibold hover:text-primary-700 transition">
+                            <span>Build Your Team</span>
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Birthday Events -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover" data-aos="fade-up">
+                    <div class="relative h-56 event-card">
+                        <img src="https://images.unsplash.com/photo-1530103862676-de3c9a59af38?w=600&q=80" alt="Birthday Events" class="w-full h-full object-cover">
+                        <div class="absolute top-6 left-6 bg-pink-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl">
+                            <i class="fas fa-birthday-cake"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl font-bold text-gray-900 mb-3">Birthday Celebrations</h3>
+                        <p class="text-gray-600 mb-4">Make your special day unforgettable with personalized celebrations, unique venues, and magical moments.</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i> Milestone Birthdays
+                            </li>
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i> Surprise Parties
+                            </li>
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i> Themed Celebrations
+                            </li>
+                        </ul>
+                        <a href="contact.html" class="inline-flex items-center text-primary-600 font-semibold hover:text-primary-700 transition">
+                            <span>Celebrate With Us</span>
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Conference Tours -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative h-56 event-card">
+                        <img src="https://images.unsplash.com/photo-1505373877841-8d43a716668d?w=600&q=80" alt="Conference Tours" class="w-full h-full object-cover">
+                        <div class="absolute top-6 left-6 bg-purple-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl">
+                            <i class="fas fa-microphone-alt"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl font-bold text-gray-900 mb-3">Conference Tours</h3>
+                        <p class="text-gray-600 mb-4">Combine business with pleasure with our conference packages that include networking and sightseeing.</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i> Multi-City Conferences
+                            </li>
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i> Networking Events
+                            </li>
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i> VIP Access Tours
+                            </li>
+                        </ul>
+                        <a href="contact.html" class="inline-flex items-center text-primary-600 font-semibold hover:text-primary-700 transition">
+                            <span>Book Conference</span>
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Private Events -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative h-56 event-card">
+                        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600&q=80" alt="Private Events" class="w-full h-full object-cover">
+                        <div class="absolute top-6 left-6 bg-primary-800 text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl">
+                            <i class="fas fa-glass-cheers"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl font-bold text-gray-900 mb-3">Private Events</h3>
+                        <p class="text-gray-600 mb-4">Exclusive private gatherings in stunning locations with personalized service and attention to detail.</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i> Anniversaries
+                            </li>
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i> Graduation Parties
+                            </li>
+                            <li class="flex items-center text-gray-600 text-sm">
+                                <i class="fas fa-check text-green-500 mr-2"></i> Family Reunions
+                            </li>
+                        </ul>
+                        <a href="contact.html" class="inline-flex items-center text-primary-600 font-semibold hover:text-primary-700 transition">
+                            <span>Plan Private Event</span>
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Event Destinations -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-primary-600 font-medium tracking-wider uppercase text-sm">Popular Choices</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-gray-900 mt-3">Event Destinations</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto mt-4">Stunning venues and destinations perfect for your special occasion.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Destination 1 -->
+                <div class="relative h-96 rounded-2xl overflow-hidden" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1505881502353-a1986add3762?w=800&q=80" alt="Beach Wedding" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
+                        <h3 class="font-serif text-3xl font-bold mb-2">Maldives Beach</h3>
+                        <p class="text-white/80 mb-4">Perfect for intimate weddings and romantic celebrations</p>
+                        <span class="text-primary-200 font-medium">Starting from $8,999</span>
+                    </div>
+                </div>
+                
+                <!-- Destination 2 -->
+                <div class="relative h-96 rounded-2xl overflow-hidden" data-aos="fade-left">
+                    <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80" alt="Resort Event" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
+                        <h3 class="font-serif text-3xl font-bold mb-2">Caribbean Resorts</h3>
+                        <p class="text-white/80 mb-4">All-inclusive venues with breathtaking ocean views</p>
+                        <span class="text-primary-200 font-medium">Starting from $6,499</span>
+                    </div>
+                </div>
+                
+                <!-- Destination 3 -->
+                <div class="relative h-96 rounded-2xl overflow-hidden" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1496417263034-38ec4f0d6b21?w=800&q=80" alt="European Castle" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
+                        <h3 class="font-serif text-3xl font-bold mb-2">European Castles</h3>
+                        <p class="text-white/80 mb-4">Fairytale venues for royal celebrations</p>
+                        <span class="text-primary-200 font-medium">Starting from $15,999</span>
+                    </div>
+                </div>
+                
+                <!-- Destination 4 -->
+                <div class="relative h-96 rounded-2xl overflow-hidden" data-aos="fade-left">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80" alt="City Skyline" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
+                        <h3 class="font-serif text-3xl font-bold mb-2">Urban Venues</h3>
+                        <p class="text-white/80 mb-4">Sophisticated city locations for corporate events</p>
+                        <span class="text-primary-200 font-medium">Starting from $4,999</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 bg-gradient-to-br from-primary-900 via-primary-800 to-primary-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-primary-200 font-medium tracking-wider uppercase text-sm">Client Stories</span>
+                <h2 class="font-serif text-4xl font-bold text-white mt-3">What They Say</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8" data-aos="fade-up">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-star text-gold-500"></i>
+                        <i class="fas fa-star text-gold-500"></i>
+                        <i class="fas fa-star text-gold-500"></i>
+                        <i class="fas fa-star text-gold-500"></i>
+                        <i class="fas fa-star text-gold-500"></i>
+                    </div>
+                    <p class="text-white/90 mb-6 italic">"Our wedding in the Maldives was absolutely perfect. Every detail was handled with care and expertise."</p>
+                    <div class="flex items-center">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Client" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <div class="text-white font-semibold">Jennifer & Michael</div>
+                            <div class="text-primary-200 text-sm">Wedding Client</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-star text-gold-500"></i>
+                        <i class="fas fa-star text-gold-500"></i>
+                        <i class="fas fa-star text-gold-500"></i>
+                        <i class="fas fa-star text-gold-500"></i>
+                        <i class="fas fa-star text-gold-500"></i>
+                    </div>
+                    <p class="text-white/90 mb-6 italic">"The team building event they organized for our company was incredible. Our team has never been more united!"</p>
+                    <div class="flex items-center">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" alt="Client" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <div class="text-white font-semibold">Robert Chen</div>
+                            <div class="text-primary-200 text-sm">CEO, TechStart Inc</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-star text-gold-500"></i>
+                        <i class="fas fa-star text-gold-500"></i>
+                        <i class="fas fa-star text-gold-500"></i>
+                        <i class="fas fa-star text-gold-500"></i>
+                        <i class="fas fa-star text-gold-500"></i>
+                    </div>
+                    <p class="text-white/90 mb-6 italic">"My 50th birthday celebration was beyond my wildest dreams. Thank you for making it so special!"</p>
+                    <div class="flex items-center">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Client" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <div class="text-white font-semibold">Amanda Thompson</div>
+                            <div class="text-primary-200 text-sm">Birthday Client</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="mb-8">
+                <i class="fas fa-calendar-star text-6xl text-primary-500 floating-animation"></i>
+            </div>
+            <h2 class="font-serif text-4xl font-bold text-gray-900 mb-6">Let's Create Magic Together</h2>
+            <p class="text-gray-600 text-xl mb-10">Every event is unique. Contact us to discuss your vision and let us bring it to life.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="contact.html" class="btn-primary text-white font-semibold py-4 px-10 rounded-xl inline-flex items-center justify-center space-x-2">
+                    <i class="fas fa-envelope"></i>
+                    <span>Get a Quote</span>
+                </a>
+                <a href="tel:+18005550123" class="bg-gray-100 text-gray-700 font-semibold py-4 px-10 rounded-xl hover:bg-gray-200 transition inline-flex items-center justify-center space-x-2">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>Call Us Now</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <a href="index.html" class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-600 to-primary-400 flex items-center justify-center">
+                            <i class="fas fa-plane-departure text-white text-lg"></i>
+                        </div>
+                        <span class="font-serif text-2xl font-bold">LuxeJourney</span>
+                    </a>
+                    <p class="text-gray-400 mb-6">Creating unforgettable travel experiences since 2010.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary-600 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary-600 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary-600 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-serif text-xl font-semibold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="transport.html" class="text-gray-400 hover:text-white transition">Transport</a></li>
+                        <li><a href="tours.html" class="text-gray-400 hover:text-white transition">Tours</a></li>
+                        <li><a href="events.html" class="text-white font-medium">Events</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white transition">Services</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-serif text-xl font-semibold mb-6">Event Types</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Corporate Events</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Weddings</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Team Building</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Birthday Parties</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Conference Tours</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-serif text-xl font-semibold mb-6">Contact Us</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-map-marker-alt w-6"></i>
+                            <span>123 Luxury Avenue, NY 10001</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-phone-alt w-6"></i>
+                            <span>+1 (800) 555-0123</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-envelope w-6"></i>
+                            <span>events@luxejourney.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-gray-500 text-sm">© 2025 LuxeJourney. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out',
+            once: true,
+            offset: 100
+        });
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('nav-blur', 'shadow-lg');
+                navbar.classList.remove('py-4');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('nav-blur', 'shadow-lg');
+                navbar.classList.remove('py-2');
+                navbar.classList.add('py-4');
+            }
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

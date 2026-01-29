@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - LuxeJourney</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.8) 0%, rgba(37, 99, 235, 0.6) 100%);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.5);
+        }
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        .contact-input {
+            transition: all 0.3s ease;
+        }
+        .contact-input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        .map-container {
+            height: 400px;
+            width: 100%;
+        }
+        .info-card {
+            transition: all 0.3s ease;
+        }
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="font-sans smooth-scroll antialiased">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center space-x-2">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-600 to-primary-400 flex items-center justify-center">
+                        <i class="fas fa-plane-departure text-white text-lg"></i>
+                    </div>
+                    <span class="font-serif text-2xl font-bold text-primary-900">LuxeJourney</span>
+                </a>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-600 hover:text-primary-600 transition font-medium">Home</a>
+                    <a href="transport.html" class="text-gray-600 hover:text-primary-600 transition font-medium">Transport</a>
+                    <a href="tours.html" class="text-gray-600 hover:text-primary-600 transition font-medium">Tours</a>
+                    <a href="events.html" class="text-gray-600 hover:text-primary-600 transition font-medium">Events</a>
+                    <a href="services.html" class="text-gray-600 hover:text-primary-600 transition font-medium">Services</a>
+                    <a href="contact.html" class="text-primary-600 font-semibold">Contact</a>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="#" class="text-gray-600 hover:text-primary-600 transition"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-gray-600 hover:text-primary-600 transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-gray-600 hover:text-primary-600 transition"><i class="fab fa-twitter"></i></a>
+                </div>
+                
+                <button id="mobile-menu-btn" class="md:hidden text-primary-900 p-2">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white shadow-lg">
+            <div class="py-4 px-4 space-y-3">
+                <a href="index.html" class="block text-gray-700 hover:text-primary-600 py-2">Home</a>
+                <a href="transport.html" class="block text-gray-700 hover:text-primary-600 py-2">Transport</a>
+                <a href="tours.html" class="block text-gray-700 hover:text-primary-600 py-2">Tours</a>
+                <a href="events.html" class="block text-gray-700 hover:text-primary-600 py-2">Events</a>
+                <a href="services.html" class="block text-gray-700 hover:text-primary-600 py-2">Services</a>
+                <a href="contact.html" class="block text-primary-600 font-semibold py-2">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-[60vh] min-h-[400px] flex items-center">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1425913397330-cf8af2ff40a1?w=1920&q=80" alt="Contact" class="w-full h-full object-cover">
+            <div class="hero-gradient absolute inset-0"></div>
+        </div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-block py-2 px-6 rounded-full bg-white/20 backdrop-blur-sm text-white text-sm font-medium mb-6" data-aos="fade-down">
+                📞 Get in Touch
+            </span>
+            <h1 class="font-serif text-5xl md:text-7xl font-bold text-white mb-6 leading-tight" data-aos="fade-up">
+                Contact Us
+            </h1>
+            <p class="text-xl text-white/90 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+                Have questions? We'd love to hear from you. Reach out to our team and let's start planning your next adventure.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Info Cards -->
+    <section class="py-16 bg-white -mt-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="bg-white rounded-2xl p-8 shadow-xl info-card" data-aos="fade-up">
+                    <div class="w-14 h-14 rounded-full bg-primary-100 flex items-center justify-center mb-6">
+                        <i class="fas fa-map-marker-alt text-2xl text-primary-600"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-gray-900 mb-2">Visit Us</h3>
+                    <p class="text-gray-600">123 Luxury Avenue, Suite 100<br>New York, NY 10001</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-8 shadow-xl info-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 rounded-full bg-primary-100 flex items-center justify-center mb-6">
+                        <i class="fas fa-phone-alt text-2xl text-primary-600"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-gray-900 mb-2">Call Us</h3>
+                    <p class="text-gray-600">+1 (800) 555-0123<br>+1 (212) 555-0123</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-8 shadow-xl info-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 rounded-full bg-primary-100 flex items-center justify-center mb-6">
+                        <i class="fas fa-envelope text-2xl text-primary-600"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-gray-900 mb-2">Email Us</h3>
+                    <p class="text-gray-600">info@luxejourney.com<br>bookings@luxejourney.com</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-8 shadow-xl info-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-14 h-14 rounded-full bg-primary-100 flex items-center justify-center mb-6">
+                        <i class="fas fa-clock text-2xl text-primary-600"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-gray-900 mb-2">Working Hours</h3>
+                    <p class="text-gray-600">Mon - Fri: 9AM - 7PM<br>Sat - Sun: 10AM - 6PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form & Map Section -->
+    <section class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div data-aos="fade-right">
+                    <span class="text-primary-600 font-medium tracking-wider uppercase text-sm">Send a Message</span>
+                    <h2 class="font-serif text-4xl font-bold text-gray-900 mt-3 mb-6">Get in Touch</h2>
+                    <p class="text-gray-600 mb-8">Fill out the form below and our travel experts will get back to you within 24 hours.</p>
+                    
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">First Name *</label>
+                                <input type="text" class="contact-input w-full px-4 py-4 bg-white border border-gray-200 rounded-xl focus:outline-none" placeholder="John">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Last Name *</label>
+                                <input type="text" class="contact-input w-full px-4 py-4 bg-white border border-gray-200 rounded-xl focus:outline-none" placeholder="Doe">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Email Address *</label>
+                            <input type="email" class="contact-input w-full px-4 py-4 bg-white border border-gray-200 rounded-xl focus:outline-none" placeholder="john@example.com">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Phone Number</label>
+                            <input type="tel" class="contact-input w-full px-4 py-4 bg-white border border-gray-200 rounded-xl focus:outline-none" placeholder="+1 (555) 000-0000">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Service Interested In</label>
+                            <select class="contact-input w-full px-4 py-4 bg-white border border-gray-200 rounded-xl focus:outline-none">
+                                <option value="">Select a service...</option>
+                                <option value="tours">Tailor-Made Tours</option>
+                                <option value="transport">Luxury Transport</option>
+                                <option value="events">Events & Celebrations</option>
+                                <option value="hotel">Hotel Booking</option>
+                                <option value="corporate">Corporate Travel</option>
+                                <option value="other">Other Inquiry</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Message *</label>
+                            <textarea rows="5" class="contact-input w-full px-4 py-4 bg-white border border-gray-200 rounded-xl focus:outline-none" placeholder="Tell us about your travel plans, questions, or special requests..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary text-white font-semibold py-4 px-10 rounded-xl w-full md:w-auto inline-flex items-center justify-center space-x-2">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Send Message</span>
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Map Section -->
+                <div data-aos="fade-left">
+                    <span class="text-primary-600 font-medium tracking-wider uppercase text-sm">Find Us</span>
+                    <h2 class="font-serif text-4xl font-bold text-gray-900 mt-3 mb-6">Our Location</h2>
+                    <p class="text-gray-600 mb-8">Visit our headquarters in the heart of New York City, or find us on the map below.</p>
+                    
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-xl mb-8">
+                        <div class="map-container">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.9663095343008!2d-74.00425878428698!3d40.74076794379132!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259bf5c1654f3%3A0xc80f9cfce5383d5d!2sGoogle!5e0!3m2!1sen!2sus!4v1639520846123!5m2!1sen!2sus" 
+                                width="100%" 
+                                height="400" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy">
+                            </iframe>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-primary-900 to-primary-700 rounded-2xl p-8 text-white">
+                        <h3 class="font-serif text-2xl font-bold mb-4">Emergency Contact</h3>
+                        <p class="text-primary-100 mb-4">24/7 travel assistance for existing clients.</p>
+                        <div class="flex items-center space-x-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-phone-alt mr-3"></i>
+                                <span class="font-semibold">+1 (800) 555-0199</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-envelope mr-3"></i>
+                                <span>emergency@luxejourney.com</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-primary-600 font-medium tracking-wider uppercase text-sm">Common Questions</span>
+                <h2 class="font-serif text-4xl font-bold text-gray-900 mt-3">Frequently Asked Questions</h2>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="bg-gray-50 rounded-2xl p-6" data-aos="fade-up">
+                    <button class="flex items-center justify-between w-full text-left">
+                        <h3 class="font-serif text-lg font-bold text-gray-900">How far in advance should I book my trip?</h3>
+                        <i class="fas fa-plus text-primary-600"></i>
+                    </button>
+                    <p class="text-gray-600 mt-4">We recommend booking at least 2-3 months in advance for international travel and 4-6 weeks for domestic trips. However, we can also accommodate last-minute requests depending on availability.</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-2xl p-6" data-aos="fade-up" data-aos-delay="100">
+                    <button class="flex items-center justify-between w-full text-left">
+                        <h3 class="font-serif text-lg font-bold text-gray-900">Do you offer travel insurance?</h3>
+                        <i class="fas fa-plus text-primary-600"></i>
+                    </button>
+                    <p class="text-gray-600 mt-4">Yes! We offer comprehensive travel insurance packages that cover trip cancellation, medical emergencies, baggage loss, and more. Contact us for detailed information and pricing.</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-2xl p-6" data-aos="fade-up" data-aos-delay="200">
+                    <button class="flex items-center justify-between w-full text-left">
+                        <h3 class="font-serif text-lg font-bold text-gray-900">Can you customize existing tour packages?</h3>
+                        <i class="fas fa-plus text-primary-600"></i>
+                    </button>
+                    <p class="text-gray-600 mt-4">Absolutely! All our tours can be fully customized to your preferences. Whether you want to extend your stay, change accommodations, or add special experiences, we'll make it happen.</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-2xl p-6" data-aos="fade-up" data-aos-delay="300">
+                    <button class="flex items-center justify-between w-full text-left">
+                        <h3 class="font-serif text-lg font-bold text-gray-900">What payment methods do you accept?</h3>
+                        <i class="fas fa-plus text-primary-600"></i>
+                    </button>
+                    <p class="text-gray-600 mt-4">We accept all major credit cards (Visa, MasterCard, American Express), bank transfers, and PayPal. For luxury packages, we also offer payment plans.</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-2xl p-6" data-aos="fade-up" data-aos-delay="400">
+                    <button class="flex items-center justify-between w-full text-left">
+                        <h3 class="font-serif text-lg font-bold text-gray-900">Do you offer group discounts?</h3>
+                        <i class="fas fa-plus text-primary-600"></i>
+                    </button>
+                    <p class="text-gray-600 mt-4">Yes! We offer special rates for groups of 6 or more travelers. Contact our group travel specialists for customized quotes and additional benefits.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 bg-gradient-to-r from-primary-900 to-primary-700">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-serif text-4xl font-bold text-white mb-6">Ready to Start Your Journey?</h2>
+            <p class="text-primary-100 text-xl mb-10">Let's plan your dream vacation together. Our travel experts are ready to help.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="tel:+18005550123" class="btn-primary text-white font-semibold py-4 px-10 rounded-xl inline-flex items-center justify-center space-x-2">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>Call Now</span>
+                </a>
+                <a href="tours.html" class="bg-white text-primary-700 font-semibold py-4 px-10 rounded-xl hover:bg-primary-50 transition inline-flex items-center justify-center space-x-2">
+                    <i class="fas fa-compass"></i>
+                    <span>Explore Tours</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <a href="index.html" class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-600 to-primary-400 flex items-center justify-center">
+                            <i class="fas fa-plane-departure text-white text-lg"></i>
+                        </div>
+                        <span class="font-serif text-2xl font-bold">LuxeJourney</span>
+                    </a>
+                    <p class="text-gray-400 mb-6">Creating unforgettable travel experiences since 2010.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary-600 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary-600 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary-600 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-serif text-xl font-semibold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="transport.html" class="text-gray-400 hover:text-white transition">Transport</a></li>
+                        <li><a href="tours.html" class="text-gray-400 hover:text-white transition">Tours</a></li>
+                        <li><a href="events.html" class="text-gray-400 hover:text-white transition">Events</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white transition">Services</a></li>
+                        <li><a href="contact.html" class="text-white font-medium">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-serif text-xl font-semibold mb-6">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="services.html" class="text-gray-400 hover:text-white transition">Tailor-Made Tours</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white transition">Luxury Transport</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white transition">Event Planning</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white transition">Hotel Booking</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white transition">Concierge Service</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-serif text-xl font-semibold mb-6">Contact Us</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-map-marker-alt w-6"></i>
+                            <span>123 Luxury Avenue, NY 10001</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-phone-alt w-6"></i>
+                            <span>+1 (800) 555-0123</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-envelope w-6"></i>
+                            <span>info@luxejourney.com</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fab fa-whatsapp w-6"></i>
+                            <span>+1 (800) 555-0124</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm">© 2025 LuxeJourney. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-500 hover:text-white text-sm transition">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 hover:text-white text-sm transition">Terms of Service</a>
+                    <a href="#" class="text-gray-500 hover:text-white text-sm transition">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out',
+            once: true,
+            offset: 100
+        });
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('nav-blur', 'shadow-lg');
+                navbar.classList.remove('py-4');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('nav-blur', 'shadow-lg');
+                navbar.classList.remove('py-2');
+                navbar.classList.add('py-4');
+            }
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // FAQ accordion functionality
+        const faqItems = document.querySelectorAll('.bg-gray-50.rounded-2xl');
+        faqItems.forEach(item => {
+            const button = item.querySelector('button');
+            const content = item.querySelector('p');
+            const icon = button.querySelector('i');
+            
+            button.addEventListener('click', () => {
+                const isOpen = content.style.display !== 'none';
+                
+                // Close all other FAQs
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.querySelector('p').style.display = 'none';
+                        otherItem.querySelector('button i').classList.remove('fa-minus');
+                        otherItem.querySelector('button i').classList.add('fa-plus');
+                    }
+                });
+                
+                // Toggle current FAQ
+                content.style.display = isOpen ? 'none' : 'block';
+                icon.classList.toggle('fa-plus', isOpen);
+                icon.classList.toggle('fa-minus', !isOpen);
+            });
+            
+            // Initialize all FAQs as closed
+            content.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
